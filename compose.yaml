@@ -1,0 +1,21 @@
+# service를 실행시키기 위해 준비하는 명령어
+services:
+  # postgres라는 서비스의 이름을 만들기 위해 사용
+  postgres:
+    # docker hub에 있는걸 가져오고 내 서비스에 있다면 그걸 먼저 가져다 씀
+    image: postgres:17.12
+    # 환경변수 설정
+    environment:
+      #PostgreSQL 공식 이미지에서 인식하도록 정해 놓은 환경변수 이름
+      POSTGRES_DB: homepage
+      POSTGRES_USER: homepage_user
+      # :?는 변수가 없거나 빈 값이라면 오류 발생 -> 뒤에 나오는 메시지 출력
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+# Named Volume을 정의하는 부분
+volumes:
+  postgres-data:

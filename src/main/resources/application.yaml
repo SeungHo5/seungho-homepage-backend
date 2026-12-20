@@ -1,0 +1,26 @@
+spring:
+  # 애플리케이션 이름 설정 :
+  application:
+    name: homepage
+
+  # 프로젝트 루트의 .env 파일 불러오기
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  # 데이터베이스 연결 설정
+  datasource:
+    # PostgresSQL 접속 주소
+    url: jdbc:postgresql://127.0.0.1:5432/homepage
+
+    # DB 계정
+    username: homepage_user
+
+    # .env 파일의 참조 비밀번호
+    password: ${DB_PASSWORD}
+
+  # JPA 설정
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 자동 테이블 생성 및 변경 비활성화
+      ddl-auto: none
