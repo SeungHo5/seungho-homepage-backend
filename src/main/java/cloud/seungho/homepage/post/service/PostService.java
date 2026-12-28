@@ -4,12 +4,13 @@ import cloud.seungho.homepage.post.dto.PostRequest;
 import cloud.seungho.homepage.post.dto.PostResponse;
 import cloud.seungho.homepage.post.entity.Post;
 import cloud.seungho.homepage.post.entity.PostType;
+import cloud.seungho.homepage.post.exception.InvalidPostException;
+import cloud.seungho.homepage.post.exception.PostNotFoundException;
 import cloud.seungho.homepage.post.repository.PostRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @Service
 public class PostService {
@@ -24,7 +25,7 @@ public class PostService {
     public PostResponse createPost(PostRequest request) {
 
         if (request.postType() == null) {
-            throw new IllegalArgumentException("게시글 유형은 필수입니다.");
+            throw new InvalidPostException("게시글 유형은 필수입니다.");
         }
 
         Post post = switch (request.postType()) {
@@ -98,7 +99,7 @@ public class PostService {
         Post post = findPostById(id);
 
         if (post.getPostType() != request.postType()) {
-            throw new IllegalArgumentException("게시글 유형은 변경할 수 없습니다.");
+            throw new InvalidPostException("게시글 유형은 변경할 수 없습니다.");
         }
 
         switch (post.getPostType()) {
@@ -150,14 +151,13 @@ public class PostService {
     // 게시글 조회 및 존재 여부 확인
     private Post findPostById(Long id) {
         return postRepository.findById(id)
-                .orElseThrow(() ->
-                        new NoSuchElementException("게시글을 찾을 수 없습니다."));
+                .orElseThrow(PostNotFoundException::new);
     }
 
     // 트러블슈팅 오류 코드 필수 검증
     private void validateErrorCode(String errorCode) {
         if (errorCode == null || errorCode.isBlank()) {
-            throw new IllegalArgumentException("트러블슈팅 오류 코드는 필수입니다.");
+            throw new InvalidPostException("트러블슈팅 오류 코드는 필수입니다.");
         }
     }
 }

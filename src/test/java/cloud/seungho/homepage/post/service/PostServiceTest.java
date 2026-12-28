@@ -5,6 +5,8 @@ import cloud.seungho.homepage.post.dto.PostResponse;
 import cloud.seungho.homepage.post.entity.Difficulty;
 import cloud.seungho.homepage.post.entity.PostStatus;
 import cloud.seungho.homepage.post.entity.PostType;
+import cloud.seungho.homepage.post.exception.InvalidPostException;
+import cloud.seungho.homepage.post.exception.PostNotFoundException;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +14,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -73,7 +74,7 @@ class PostServiceTest {
         flushAndClear();
 
         assertThatThrownBy(() -> postService.getPost(id))
-                .isInstanceOf(NoSuchElementException.class)
+                .isInstanceOf(PostNotFoundException.class)
                 .hasMessage("게시글을 찾을 수 없습니다.");
     }
 
@@ -166,7 +167,7 @@ class PostServiceTest {
                 blog.id(),
                 createTroubleshootingRequest("08001", PostStatus.SOLVED)
         ))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidPostException.class)
                 .hasMessage("게시글 유형은 변경할 수 없습니다.");
     }
 
@@ -178,7 +179,7 @@ class PostServiceTest {
                 createTroubleshootingRequest("   ", PostStatus.SOLVED);
 
         assertThatThrownBy(() -> postService.createPost(request))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidPostException.class)
                 .hasMessage("트러블슈팅 오류 코드는 필수입니다.");
     }
 
