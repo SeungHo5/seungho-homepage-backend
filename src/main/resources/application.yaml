@@ -24,3 +24,10 @@ spring:
     hibernate:
       # 자동 테이블 생성 및 변경 비활성화
       ddl-auto: none
+
+  web:
+    error:
+      include-stacktrace: never
+      include-message: never
+      include-binding-errors: never
+      include-exception: false
